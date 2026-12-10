@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Hosts of orders one and two are included by the quantifiers. The empty host is outside the standing connected-graph convention.",
+      "clause": "host-domain",
+      "conclusion": "For each such host the target forms its entire mutual-visibility reconfiguration graph and asserts the equality of two natural-number graph invariants.",
+      "definitions": "SimpleGraph is loopless and symmetric, Fintype supplies finite vertices, and Nonempty ensures a positive host order. DecidableEq implements finite subsets.",
+      "dependencies": "The target uses Mathlib SimpleGraph and its Connected predicate with Fintype and DecidableEq instances. These express the paper’s standing domain and require no further structural hypothesis.",
+      "hypotheses": "Connectedness of the original host is the only graph property assumed. The order-at-least-three restriction belongs to Theorem 3.6, while the following question says every connected host.",
+      "nonvacuity": "A one-vertex graph meets the domain hypotheses, and connected paths and complete graphs provide examples of arbitrary positive order.",
+      "quantifiers": "The universal quantifiers range over a finite vertex type and every SimpleGraph on it. The implication ranges over each connected instance.",
+      "scope_and_credit": "The paper authors pose the question after Theorem 3.6. The two extremal families proved there are partial answers, while the frozen quantifier covers all connected finite hosts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and singleton sets satisfy the pair condition vacuously. Every two-element set in a connected graph is feasible because there is a geodesic.",
+      "clause": "visibility",
+      "conclusion": "The Visible predicate records precisely mutual visibility: each pair has at least one original-host geodesic meeting the selection only in its endpoints.",
+      "definitions": "In a connected graph a walk whose length is the graph distance is a shortest path. Its support contains both endpoints, so excluding any other selected vertex gives exactly the stated intersection.",
+      "dependencies": "Uses Mathlib SimpleGraph.Walk, Walk.length, Walk.support and SimpleGraph.dist. Geodesic length in the connected host has the paper’s intended shortest-path meaning.",
+      "hypotheses": "The endpoints are distinct members of the Finset, and the witness uses the original host H and its distance. Connectivity supplies finite geodesics.",
+      "nonvacuity": "The predicate is instantiated by the empty set and all singletons, and contains all pairs in any connected host, giving configurations beyond the vacuous case.",
+      "quantifiers": "For each selected distinct pair, an existential witness walk can be chosen separately. The inner universal quantifier tests each vertex of its support.",
+      "scope_and_credit": "This is the paper’s §2 definition, introduced in earlier work by Di Stefano (2022), as credited in §1. Proposition 2.1 attributes heredity to Cicerone et al. (2023).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is explicitly included and satisfies Visible, and singleton configurations exist for each vertex. Fixed layers may be empty but the full graph cannot be empty.",
+      "clause": "all-configurations",
+      "conclusion": "The reconfiguration graph uses Configuration H as its vertex type, so the full graph includes all admissible cardinalities at once.",
+      "definitions": "A Finset on the finite host represents a vertex subset uniquely. The subtype proof of visibility selects exactly the family M(G) of the paper.",
+      "dependencies": "The Fintype instance is obtained by unfolding the subtype of finite sets and using classical decidability. This represents the finite family over which degree and connectivity are measured.",
+      "hypotheses": "There is no fixed cardinality parameter. Visibility is the configuration membership condition, and the host assumptions remain those of the target.",
+      "nonvacuity": "The empty configuration and a singleton are distinct for any nonempty host. The full configuration graph therefore has at least two vertices.",
+      "quantifiers": "The subtype ranges over every finite subset of the finite vertex universe. Its sole membership condition is the Visible predicate.",
+      "scope_and_credit": "The full configuration graph is defined by the paper. Its fixed-cardinality layers and slide-only subgraphs have separate questions in §7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty configuration the addition or removal branch applies exactly to singleton neighbors. Slides require two nonempty singleton differences and therefore preserve cardinality.",
+      "clause": "mixed-adjacency",
+      "conclusion": "MVMaxConn.reconfiguration defines Adj as MixedMove on the two underlying sets. This retains both legal move types and enforces their exact disjunction.",
+      "definitions": "A symmetric difference of cardinality one is a single addition or removal. Singleton directed differences and H.Adj encode replacement along an actual host edge to an unoccupied vertex.",
+      "dependencies": "Finset symmetric difference, set difference and card implement the two tests. The symmetry lemma reverses the witnesses and uses symmetry of H.Adj, yielding a simple graph.",
+      "hypotheses": "Both configurations belong to Configuration H, so both satisfy mutual visibility. The inequality S ≠ T excludes loops and actual host adjacency is required for slides.",
+      "nonvacuity": "Empty and singleton configurations supply actual addition edges. Adjacent host vertices yield singleton slide neighbors, so both branches have admissible examples.",
+      "quantifiers": "Adjacency is tested for each pair of distinct feasible configurations. The second disjunct existentially selects the removed and inserted host vertices.",
+      "scope_and_credit": "Both TAR and TS moves are attributed to the paper’s mixed reconfiguration model. The equality in §3.3 is about this entire mixed graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deletion to at most one survivor covers trivial residual graphs, including complete host-configuration graphs. In a complete graph of positive order q this convention gives q−1.",
+      "clause": "vertex-connectivity-min-degree",
+      "conclusion": "The definition measures vertex deletion in the configuration graph. In the target its value is equated with the minimum of the degrees of this same graph.",
+      "definitions": "Separates tests the number of surviving vertices or failure of preconnectedness of their induced graph. The sInf of attainable natural cut sizes is the least cut size. The conclusion uses Mathlib minDegree.",
+      "dependencies": "Mathlib Finset.univ, induced SimpleGraph.Preconnected and natural sInf give the separator minimum, while SimpleGraph.minDegree supplies the degree invariant.",
+      "hypotheses": "The underlying graph is finite by the Configuration Fintype instance and nonempty because the empty selection is visible. Standard vertex connectivity applies.",
+      "nonvacuity": "The set of admissible cut sizes is inhabited by deleting all vertices, is finite and includes a least member. The minimum degree concerns a nonempty finite graph.",
+      "quantifiers": "The infimum ranges over natural numbers that arise as the size of some vertex deletion set C in the finite reconfiguration graph.",
+      "scope_and_credit": "The authors use standard graph terminology following Diestel (2025) and explicitly name minimum degree after Theorem 3.6. The frozen README spells out the standard vertex-connectivity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connected hosts of orders one and two are included. The separator convention makes their values meaningful, including the complete two-configuration graph for a one-vertex host.",
+      "clause": "equality",
+      "conclusion": "The target states κ of the full reconfiguration graph equals its δ. It is the affirmative proposition P from the paper’s yes-or-no question.",
+      "definitions": "Both invariants are evaluated on the same reconfiguration H, using the full configuration subtype and both legal move branches defined above.",
+      "dependencies": "Uses the explicitly defined Visible, MixedMove, Configuration, reconfiguration, Separates and vertexConnectivity, along with Mathlib SimpleGraph.minDegree.",
+      "hypotheses": "The connected host assumption appears explicitly. No restriction on size, degree, girth, rank, diameter, or type of connected host is imposed.",
+      "nonvacuity": "The source proves the bounds for order at least three and equality for paths and complete graphs. The general universal equality expresses the substantive extension posed by the authors.",
+      "quantifiers": "A universal proposition covers every finite nonempty connected host, with one graph hypothesis and equality as its consequent.",
+      "scope_and_credit": "Fresán-Figueroa, Goldfeder and Lozano-Piña ask this equality in arXiv:2610.24324v1. The subsequent formal answer is credited separately to TrureTuring at the fixed declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "606b035f0caedec553fb008e186ad4930c7db49fb335b3b0689785880c25dc9c",
+  "repository": "lean4human/L4H-20261210-083418-CCF6-MutualVisibilityMaximalConnectivity",
+  "reviewer_operation": "site-review-Fpyk7Dcqo5RxZJXcDf6p-hrUbL1oecugUI71Yz0Y_RE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question occurs immediately after Theorem 3.6 on p. 6 and is repeated on p. 21. Section 2 fixes the finite simple undirected connected domain, geodesic visibility, the entire configuration family and two move types. The frozen README reproduces all these data and the standard finite separator convention. The six audited clauses cover the domain, visibility, all configurations, both moves, the two graph invariants, and the universal equality. Theorem 3.6’s order restriction concerns the preceding bound only. The four independent concluding questions have separate coordinates, and the registered upstream result is credited separately from the original question.",
+  "source_digest": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0",
+  "target_id": "proposition"
+}

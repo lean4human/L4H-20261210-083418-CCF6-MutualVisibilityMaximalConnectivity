@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite nonempty connected simple undirected graph.",
+      "id": "host-domain",
+      "lean_fragment": "∀ (V : Type*) [Fintype V] [DecidableEq V] [Nonempty V] (H : SimpleGraph V),\n    H.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ is a mutual-visibility set if, for every pair of distinct vertices $u,v\\in S$, there exists a shortest $u$–$v$ path $P$ in $G$ with $V(P)\\cap S=\\{u,v\\}$.",
+      "id": "visibility",
+      "lean_fragment": "∀ u ∈ S, ∀ v ∈ S, u ≠ v →\n    ∃ p : H.Walk u v, p.length = H.dist u v ∧\n      ∀ z ∈ p.support, z ∈ S → z = u ∨ z = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mutual-visibility reconfiguration graph $\\mathcal{R}_{\\mathcal{M}}(G)$ has as vertices all mutual-visibility sets, including the empty set.",
+      "id": "all-configurations",
+      "lean_fragment": "abbrev MVMaxConn.Configuration (H : SimpleGraph V) := {S : Finset V // MVMaxConn.Visible H S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct configurations $S,T$ are adjacent if $|S\\triangle T|=1$, or if there are vertices $x,y$ with $S\\setminus T=\\{x\\}$, $T\\setminus S=\\{y\\}$ and $xy\\in E(G)$. These moves are token addition/removal and token sliding, respectively.",
+      "id": "mixed-adjacency",
+      "lean_fragment": "S ≠ T ∧ ((S ∆ T).card = 1 ∨\n    ∃ x y, S \\ T = {x} ∧ T \\ S = {y} ∧ H.Adj x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite nonempty graph $H$, $\\kappa(H)$ is the least number of vertices whose deletion leaves at most one vertex or a disconnected induced graph, and $\\delta(H)$ is its minimum degree.",
+      "id": "vertex-connectivity-min-degree",
+      "lean_fragment": "def MVMaxConn.Separates {W : Type*} [Fintype W] [DecidableEq W]\n    (G : SimpleGraph W) (C : Finset W) : Prop :=\n  (Finset.univ \\ C).card ≤ 1 ∨ ¬ (G.induce {v | v ∉ C}).Preconnected\n\n/-- Standard finite vertex connectivity, with the value q-1 on a complete graph of order q. -/\nnoncomputable def MVMaxConn.vertexConnectivity {W : Type*} [Fintype W] [DecidableEq W]\n    (G : SimpleGraph W) : ℕ :=\n  sInf {k | ∃ C : Finset W, C.card = k ∧ MVMaxConn.Separates G C}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the full mutual-visibility reconfiguration graph maximally connected for every finite nonempty connected simple undirected graph $G$? Equivalently, does the equality\n\n$$\\kappa(\\mathcal{R}_{\\mathcal{M}}(G))=\\delta(\\mathcal{R}_{\\mathcal{M}}(G))$$\n\nhold for every such $G$?",
+      "id": "equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] [Nonempty V] (H : SimpleGraph V),\n    H.Connected → MVMaxConn.vertexConnectivity (MVMaxConn.reconfiguration H) = (MVMaxConn.reconfiguration H).minDegree",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e86e21a515bddbda900f7c63384080166d5bff3b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the exact universal maximal-connectivity question, with every feasible configuration and both move types, and standard finite vertex connectivity. The authors establish bounds and the two extremal families in Theorem 3.6.",
+      "credit": "The question is due to Julián A. Fresán-Figueroa, Ilán A. Goldfeder and Aldo Lozano-Piña, arXiv:2610.24324v1, §3.3 p. 6 and §7 p. 21. TrureTuring records a full affirmative proof in MinimumPair.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The full mutual-visibility reconfiguration graph combines a hereditary addition/removal skeleton with admissible slides, whose effect on vertex connectivity raises the question of equality with minimum degree.",
+      "statement": "Is the full mutual-visibility reconfiguration graph maximally connected for every finite nonempty connected simple undirected graph $G$? Equivalently, does the equality\n\n$$\\kappa(\\mathcal{R}_{\\mathcal{M}}(G))=\\delta(\\mathcal{R}_{\\mathcal{M}}(G))$$\n\nhold for every such $G$?",
+      "title": "Maximal connectivity of full mutual-visibility reconfiguration graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题涵盖任意有限非空连通无向简单原图、所有互可见集及两类合法移动，并以标准有限图顶点连通度陈述等式。论文定理 3.6 已给出上下界与两类极值图的等式。",
+      "credit": "原题由 Julián A. Fresán-Figueroa、Ilán A. Goldfeder 与 Aldo Lozano-Piña 在 arXiv:2610.24324v1 第 3.3 节第 6 页及第 7 节第 21 页提出。TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 MinimumPair.result 登记了完整的肯定解答。",
+      "motivation": "全互可见集重构图保留具有遗传性的添删移动骨架及所有合法的滑动边，论文由此提出顶点连通度是否达到最小度的问题。",
+      "statement": "任意有限非空连通无向简单图 $G$ 的全互可见集重构图是否均为最大连通图？等价地，是否对每个这样的 $G$ 都有\n\n$$\\kappa(\\mathcal{R}_{\\mathcal{M}}(G))=\\delta(\\mathcal{R}_{\\mathcal{M}}(G))\\,?$$",
+      "title": "全互可见集重构图的最大连通性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083418-CCF6-MutualVisibilityMaximalConnectivity",
+  "review_scope": {
+    "boundary_cases": "Empty selections and all singleton selections are vertices. All pairs in connected hosts are feasible. Host orders one and two remain in scope. The separator test counts residual graphs with at most one vertex.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition is the equality of vertex connectivity and minimum degree for the full reconfiguration graph in every such host. Both quantities use the same reconfiguration graph.",
+      "correspondence": "Each frozen README clause has an exact Lean fragment and a separate audit reasoning record. The actual bilingual request and publication response agree with the frozen mathematical content, including all displayed formulas.",
+      "definitions": "The source’s §2 defines mutual visibility by existential original-host geodesics, all feasible sets as vertices, and mixed TAR and TS adjacency. The README and Target implement these with finite sets, shortest walks, and the standard vertex-separator minimum.",
+      "hypotheses": "The standing source convention is finite, simple, undirected, connected graphs. The target quantifies over Fintype, DecidableEq, Nonempty and SimpleGraph with H.Connected, including orders one and two.",
+      "reviewer": "site-review-Fpyk7Dcqo5RxZJXcDf6p-hrUbL1oecugUI71Yz0Y_RE",
+      "scope": "The two paper locations repeat one question. Tree layer-component counts, fixed-layer reachability complexity, classification of all-layer-connected hosts and layer components covering the host are separate questions from §7.",
+      "source_statement": "The question immediately after Theorem 3.6 in §3.3 on p. 6 asks whether the full graph is maximally connected for every connected host. The last paragraph of §7 on p. 21 repeats this equality."
+    },
+    "dependencies": "The target defines the paper’s predicates locally and imports Mathlib graph metrics, finite graphs, finite powersets, symmetric difference and tactics. The admitted proof direction and elaboration will be checked by the server and repository CI.",
+    "domains": "Finite nonempty connected simple undirected hosts are represented by finite vertex types with SimpleGraph. The finite graph of configurations uses a subtype of all visible Finsets.",
+    "nonvacuity": "Every nonempty finite host gives a graph containing the empty configuration and a singleton. Deleting every configuration yields an attainable separator size, and the finite nonempty graph has a minimum degree.",
+    "preparer": "site-publication-e86e21a515bddbda900f7c63384080166d5bff3b",
+    "reviewer": "site-review-Fpyk7Dcqo5RxZJXcDf6p-hrUbL1oecugUI71Yz0Y_RE",
+    "source_sha256": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0",
+    "target_digest": "24d6fae85b5e46f705ddaa8ae45fa0707635a193265fe6191d478923162e3306"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julián A. Fresán-Figueroa",
+      "Ilán A. Goldfeder",
+      "Aldo Lozano-Piña"
+    ],
+    "locator": "§3.3, paragraph immediately after the proof of Theorem 3.6, printed p. 6 (PDF p. 6). Repeated in §7, last paragraph, printed p. 21 (PDF p. 21).",
+    "path": "README.md",
+    "prior_credit": "Fresán-Figueroa, Goldfeder and Lozano-Piña posed the equality after Theorem 3.6, which proves the bounds for hosts of order at least three and settles the two extremal families (paths and complete graphs). TrureTuring proves the equality for every finite nonempty connected host at the cited fixed declaration.",
+    "revision": "e86e21a515bddbda900f7c63384080166d5bff3b",
+    "sha256": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0"
+  },
+  "source_digest": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0",
+  "sources": {
+    "README.md": {
+      "sha256": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Finset.SymmDiff\nimport Mathlib.Tactic\n\nopen SimpleGraph\nopen scoped symmDiff\n\nvariable {V : Type*} [DecidableEq V]\n\n/-- Selected endpoints have a shortest original-host path with no other selected vertex. -/\ndef MVMaxConn.Visible (H : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, u ≠ v →\n    ∃ p : H.Walk u v, p.length = H.dist u v ∧\n      ∀ z ∈ p.support, z ∈ S → z = u ∨ z = v\n\n/-- A single addition/removal or replacement along an actual host edge. -/\ndef MVMaxConn.MixedMove (H : SimpleGraph V) (S T : Finset V) : Prop :=\n  S ≠ T ∧ ((S ∆ T).card = 1 ∨\n    ∃ x y, S \\ T = {x} ∧ T \\ S = {y} ∧ H.Adj x y)\n\n/-- All feasible subsets, including the empty set and all cardinalities. -/\nabbrev MVMaxConn.Configuration (H : SimpleGraph V) := {S : Finset V // MVMaxConn.Visible H S}\n\nprivate theorem MVMaxConn.mixedMove_symm {H : SimpleGraph V} {S T : Finset V}\n    (h : MVMaxConn.MixedMove H S T) : MVMaxConn.MixedMove H T S := by\n  refine ⟨h.1.symm, ?_⟩\n  rcases h.2 with h | ⟨x, y, hxy, hyx, hxyH⟩\n  · exact Or.inl (by simpa [symmDiff_comm] using h)\n  · exact Or.inr ⟨y, x, hyx, hxy, hxyH.symm⟩\n\n/-- The full mixed reconfiguration graph of the original host. -/\ndef MVMaxConn.reconfiguration (H : SimpleGraph V) : SimpleGraph (MVMaxConn.Configuration H) where\n  Adj S T := MVMaxConn.MixedMove H S.val T.val\n  symm := ⟨fun _ _ h => MVMaxConn.mixedMove_symm h⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\nnoncomputable instance MVMaxConn.configurationDecidableEq (H : SimpleGraph V) :\n    DecidableEq (MVMaxConn.Configuration H) := Classical.decEq _\n\nnoncomputable instance MVMaxConn.configurationFintype [Fintype V] (H : SimpleGraph V) :\n    Fintype (MVMaxConn.Configuration H) := by\n  classical\n  unfold MVMaxConn.Configuration\n  infer_instance\n\nnoncomputable instance MVMaxConn.reconfigurationDecidableAdj (H : SimpleGraph V) :\n    DecidableRel (MVMaxConn.reconfiguration H).Adj := Classical.decRel _\n\n/-- A separator leaves at most one vertex or disconnects the remaining induced graph. -/\ndef MVMaxConn.Separates {W : Type*} [Fintype W] [DecidableEq W]\n    (G : SimpleGraph W) (C : Finset W) : Prop :=\n  (Finset.univ \\ C).card ≤ 1 ∨ ¬ (G.induce {v | v ∉ C}).Preconnected\n\n/-- Standard finite vertex connectivity, with the value q-1 on a complete graph of order q. -/\nnoncomputable def MVMaxConn.vertexConnectivity {W : Type*} [Fintype W] [DecidableEq W]\n    (G : SimpleGraph W) : ℕ :=\n  sInf {k | ∃ C : Finset W, C.card = k ∧ MVMaxConn.Separates G C}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] [Nonempty V] (H : SimpleGraph V),\n    H.Connected → MVMaxConn.vertexConnectivity (MVMaxConn.reconfiguration H) = (MVMaxConn.reconfiguration H).minDegree\n",
+    "state": "preparing",
+    "target_digest": "24d6fae85b5e46f705ddaa8ae45fa0707635a193265fe6191d478923162e3306"
+  },
+  "target_id": "proposition"
+}
