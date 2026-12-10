@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083418-CCF6-MutualVisibilityMaximalConnectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the full mutual-visibility reconfiguration graph maximally connected for every finite nonempty connected simple undirected graph $G$? Equivalently, does the equality\n\n$$\\kappa(\\mathcal{R}_{\\mathcal{M}}(G))=\\delta(\\mathcal{R}_{\\mathcal{M}}(G))$$\n\nhold for every such $G$?",
+          "title": "Maximal connectivity of full mutual-visibility reconfiguration graphs",
+          "value": "The equality determines the vertex connectivity of the full mixed reconfiguration graph from its minimum degree and extends the extremal-family results of Theorem 3.6 to all connected hosts."
+        },
+        "zh": {
+          "statement": "任意有限非空连通无向简单图 $G$ 的全互可见集重构图是否均为最大连通图？等价地，是否对每个这样的 $G$ 都有\n\n$$\\kappa(\\mathcal{R}_{\\mathcal{M}}(G))=\\delta(\\mathcal{R}_{\\mathcal{M}}(G))\\,?$$",
+          "title": "全互可见集重构图的最大连通性",
+          "value": "该等式通过全混合重构图的最小度确定其顶点连通度，将定理 3.6 中两个极值图族的结果推广到任意连通原图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Julián A. Fresán-Figueroa",
+          "Ilán A. Goldfeder",
+          "Aldo Lozano-Piña"
+        ],
+        "locator": "§3.3, paragraph immediately after the proof of Theorem 3.6, printed p. 6 (PDF p. 6). Repeated in §7, last paragraph, printed p. 21 (PDF p. 21).",
+        "path": "README.md",
+        "prior_credit": "Fresán-Figueroa, Goldfeder and Lozano-Piña posed the equality after Theorem 3.6, which proves the bounds for hosts of order at least three and settles the two extremal families (paths and complete graphs). TrureTuring proves the equality for every finite nonempty connected host at the cited fixed declaration.",
+        "revision": "e86e21a515bddbda900f7c63384080166d5bff3b",
+        "sha256": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0"
+      },
+      "state": "preparing",
+      "target_digest": "24d6fae85b5e46f705ddaa8ae45fa0707635a193265fe6191d478923162e3306"
+    }
+  }
 }
