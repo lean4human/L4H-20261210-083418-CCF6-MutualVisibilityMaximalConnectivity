@@ -24,6 +24,30 @@
           "value": "该等式通过全混合重构图的最小度确定其顶点连通度，将定理 3.6 中两个极值图族的结果推广到任意连通原图。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty selections and all singleton selections are vertices. All pairs in connected hosts are feasible. Host orders one and two remain in scope. The separator test counts residual graphs with at most one vertex.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition is the equality of vertex connectivity and minimum degree for the full reconfiguration graph in every such host. Both quantities use the same reconfiguration graph.",
+          "correspondence": "Each frozen README clause has an exact Lean fragment and a separate audit reasoning record. The actual bilingual request and publication response agree with the frozen mathematical content, including all displayed formulas.",
+          "definitions": "The source’s §2 defines mutual visibility by existential original-host geodesics, all feasible sets as vertices, and mixed TAR and TS adjacency. The README and Target implement these with finite sets, shortest walks, and the standard vertex-separator minimum.",
+          "hypotheses": "The standing source convention is finite, simple, undirected, connected graphs. The target quantifies over Fintype, DecidableEq, Nonempty and SimpleGraph with H.Connected, including orders one and two.",
+          "reviewer": "site-review-Fpyk7Dcqo5RxZJXcDf6p-hrUbL1oecugUI71Yz0Y_RE",
+          "scope": "The two paper locations repeat one question. Tree layer-component counts, fixed-layer reachability complexity, classification of all-layer-connected hosts and layer components covering the host are separate questions from §7.",
+          "source_statement": "The question immediately after Theorem 3.6 in §3.3 on p. 6 asks whether the full graph is maximally connected for every connected host. The last paragraph of §7 on p. 21 repeats this equality."
+        },
+        "dependencies": "The target defines the paper’s predicates locally and imports Mathlib graph metrics, finite graphs, finite powersets, symmetric difference and tactics. The admitted proof direction and elaboration will be checked by the server and repository CI.",
+        "domains": "Finite nonempty connected simple undirected hosts are represented by finite vertex types with SimpleGraph. The finite graph of configurations uses a subtype of all visible Finsets.",
+        "evidence": {
+          "audit_sha256": "5ad8547fb2e57801dcf8ce62673324762ece96e0af7db12271f7df64818ea1ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "606b035f0caedec553fb008e186ad4930c7db49fb335b3b0689785880c25dc9c"
+        },
+        "nonvacuity": "Every nonempty finite host gives a graph containing the empty configuration and a singleton. Deleting every configuration yields an attainable separator size, and the finite nonempty graph has a minimum degree.",
+        "preparer": "site-publication-e86e21a515bddbda900f7c63384080166d5bff3b",
+        "reviewer": "site-review-Fpyk7Dcqo5RxZJXcDf6p-hrUbL1oecugUI71Yz0Y_RE",
+        "source_sha256": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0",
+        "target_digest": "24d6fae85b5e46f705ddaa8ae45fa0707635a193265fe6191d478923162e3306"
+      },
       "source": {
         "authors": [
           "Julián A. Fresán-Figueroa",
@@ -36,7 +60,7 @@
         "revision": "e86e21a515bddbda900f7c63384080166d5bff3b",
         "sha256": "b00cebcee9503fd8cb33a1de192fa82d45b7255d58f179c82adc0682669475b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "24d6fae85b5e46f705ddaa8ae45fa0707635a193265fe6191d478923162e3306"
     }
   }
